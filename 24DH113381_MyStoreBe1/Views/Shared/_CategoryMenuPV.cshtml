@@ -1,0 +1,13 @@
+﻿@model IEnumerable<_24DH113381_MyStoreBe1.Models.Category>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownCategories" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        Danh mục
+    </a>
+    <div class="dropdown-menu" aria-labelledby="navbarDropdownCategories">
+        @foreach (var item in Model)
+        {
+            @Html.ActionLink(item.CategoryName, "ProductList", "Home", new { categoryId = item.CategoryID }, new { @class = "dropdown-item" })
+        }
+    </div>
+</li>

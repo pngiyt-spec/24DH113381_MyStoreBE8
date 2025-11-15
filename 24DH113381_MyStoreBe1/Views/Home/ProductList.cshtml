@@ -1,0 +1,30 @@
+﻿@model IEnumerable<_24DH113381_MyStoreBe1.Models.Product>
+@{
+    ViewBag.Title = "Sản phẩm - " + ViewBag.CategoryName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@ViewBag.CategoryName</h2>
+
+<div class="row">
+    @if (Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="col-md-3">
+                <div class="product-item" style="border: 1px solid #ddd; padding: 15px; margin-bottom: 15px;">
+                    <img src="@Url.Content(item.ProductImage)" alt="@item.ProductName" style="width: 100%; height: 200px; object-fit: cover;" />
+                    <h4>@Html.DisplayFor(modelItem => item.ProductName)</h4>
+                    <p>@item.ProductPrice.ToString("N0") VNĐ</p>
+                    <p>
+                        @Html.ActionLink("Xem chi tiết", "ProductDetail", "Home", new { id = item.ProductID }, new { @class = "btn btn-primary" })
+                    </p>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p class="alert alert-warning">Không tìm thấy sản phẩm nào thuộc danh mục này.</p>
+    }
+</div>

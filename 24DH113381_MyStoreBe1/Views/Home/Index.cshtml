@@ -1,0 +1,44 @@
+﻿@* SỬA 1: Đổi Model sang HomeProductVM *@
+@model _24DH113381_MyStoreBe1.Models.ViewModel.HomeProductVM
+
+@{
+    ViewBag.Title = " trang home Customer";
+    // SỬA 2: Đổi Layout thành _CustomerLayout
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+}
+
+@* PHẦN BANNER (Giữ nguyên hoặc tùy chỉnh) *@
+<section class="container-fluid banner">
+    <div>
+        <h2>Chào mừng đến trang E-commerce</h2>
+        <p>Mua sắm trực tuyến với hàng ngàn sản phẩm đa dạng và chất lượng</p>
+        <a href="#" class="btnBanner">Bắt đầu mua sắm</a>
+    </div>
+</section>
+
+@* PHẦN TÌM KIẾM SẢN PHẨM *@
+<section class="container-fluid searchProd">
+    <h2>Tìm kiếm sản phẩm</h2>
+
+    @* SỬA 3: Form tìm kiếm trỏ đến Action Index của Home *@
+    @using (Html.BeginForm("Index", "Home", FormMethod.Get))
+    {
+        <div class="form-group search-container">
+            @Html.TextBoxFor(m => m.SearchTerm, new
+            {
+                @class = "search-input",
+                placeholder = "Nhập tên, mô tả hoặc chủng loại sản phẩm"
+            })
+            <button type="submit" class="search-button">Tìm kiếm</button>
+        </div>
+    }
+</section>
+<hr />
+
+@* SỬA 4: Gọi 2 Partial View *@
+
+@* PHẦN SẢN PHẨM NỔI BẬT *@
+@Html.Partial("_PVFeatureProduct", Model)
+
+@* PHẦN SẢN PHẨM MỚI *@
+@Html.Partial("_PVNewProduct", Model)

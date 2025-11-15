@@ -1,0 +1,148 @@
+﻿@* *@
+@model _24DH113381_MyStoreBe1.Models.ViewModel.Cart
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml"; // Dùng layout bạn đã sửa
+}
+
+@* Thêm CSS cho giỏ hàng *@
+<style>
+    .cart-section {
+        background-color: white;
+        border: 1px groove #ffffff;
+        border-radius: 10px;
+        padding: 10px 5px;
+        margin: 10px;
+    }
+
+    .cart-button {
+        width: 250px;
+        border: 1px solid #808080;
+        margin: 5px;
+    }
+</style>
+
+@* Script để cập nhật số lượng (Slide 2.1) *@
+<script language="JavaScript">
+    // Hàm JS để gọi action UpdateQuantity
+    function cartUpdateQuantity(id, newQuantity) {
+        if (newQuantity < 1) return; // Không cho số lượng < 1
+
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = '@Url.Action("UpdateQuantity", "Cart")'; 
+
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = id;
+        form.appendChild(idInput);
+
+        const quantityInput = document.createElement('input');
+        quantityInput.type = 'hidden';
+        quantityInput.name = 'quantity';
+        quantityInput.value = newQuantity;
+        form.appendChild(quantityInput);
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+
+<h2>GIỎ HÀNG</h2>
+<div class="row">
+    @* Khối chi tiết giỏ hàng (Code từ Giỏ hàng nâng cao - Slide 2.2) *@
+    <div class="col-md-9">
+        @if (Model == null || !Model.Items.Any()) 
+        {
+            <div class="cart-section"><p>Bạn chưa có sản phẩm nào trong giỏ.</p></div>
+        }
+        else
+        {
+            // Lặp qua các nhóm danh mục
+            foreach (var categoryGroup in Model.GroupedItems)
+            {
+                <div class="cart-section">
+                    <h3>@categoryGroup.Key</h3> @* Tên danh mục *@
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th colspan="2">Sản phẩm</th>
+                                <th>Đơn giá</th>
+                                <th>Số lượng</th>
+                                <th>Thành tiền</th>
+                                <th>
+                                    @* Nút xóa tất cả *@
+                                    <a href="@Url.Action("ClearCart", "Cart")" title="Xóa tất cả mặt hàng trong giỏ" style="color:red;">
+                                        Xóa tất cả
+                                    </a>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in categoryGroup) // Lặp qua các item trong nhóm
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@Url.Content(item.ProductImage)" alt="@item.ProductName" style="max-height:80px;" />
+                                    </td>
+                                    <td>@item.ProductName</td>
+                                    <td>@item.UnitPrice.ToString("N0")</td>
+                                    <td>
+                                        @* Form cập nhật số lượng (Dùng JS) *@
+                                        <div>
+                                            <input type="hidden" name="id" value="@item.ProductID" />
+                                            <button type="button" style="width: 20px;"
+                                                    onclick="cartUpdateQuantity(@item.ProductID, @item.Quantity - 1)">
+                                                -
+                                            </button>
+                                            <input type="number" name="quantity" value="@item.Quantity"
+                                                   min="1" max="100" style="width: 40px; text-align:right;" readonly />
+                                            <button type="button" style="width: 20px;"
+                                                    onclick="cartUpdateQuantity(@item.ProductID, @item.Quantity + 1)">
+                                                +
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td>@item.TotalPrice.ToString("N0")</td>
+                                    <td>
+                                        @* Nút xóa từng sản phẩm *@
+                                        <a href="@Url.Action("RemoveFromCart", "Cart", new { id = item.ProductID })" style="color:red;">
+                                            Xóa
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    </div>
+
+    @* Khối tính tiền và Mua hàng *@
+    <div class="col-md-3">
+        <div class="cart-section">
+            <strong>
+                Tổng giá trị:
+                <span style="color: red;">@Model.TotalValue().ToString("N0") VND</span>
+            </strong>
+            <br /><br />
+            @* Nút Mua hàng sẽ học ở BE sau *@
+            @Html.ActionLink("Mua hàng", "Checkout", "Order", null, new { @class = "btn btn-danger cart-button" })
+        </div>
+    </div>
+</div>
+
+<hr />
+
+@* Phần Sản phẩm tương tự (Nâng cao) *@
+<div class="row">
+    <div class="col-md-12 cart-section">
+        @* Tái sử dụng Partial View của BE 5 *@
+        @Html.Partial("_PVSimilarProduct", Model)
+    </div>
+    <div class="col-md-12">
+        @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home", null, new { @style = "background-color: #f0ad4e; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px;" })
+    </div>
+</div>

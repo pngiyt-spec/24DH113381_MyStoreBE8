@@ -1,0 +1,23 @@
+﻿@model _24DH113381_MyStoreBe1.Models.Product
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success">Xóa sản phẩm</h2>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <h3 class="bg-danger">Bạn có chắc là muốn xóa danh mục này không?</h3>
+
+    <div>
+        @Html.Partial("PVProductInfo", Model)
+        <div class="form-actions no-color">
+            <input type="submit" value="Xóa" class="btn btn-danger" />
+            @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-primary" })
+        </div>
+
+    </div>
+}

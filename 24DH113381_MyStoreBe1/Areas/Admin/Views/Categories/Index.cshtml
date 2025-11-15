@@ -1,0 +1,38 @@
+﻿@model IEnumerable<_24DH113381_MyStoreBe1.Models.Category>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="">Danh Mục Sản Phẩm</h2>
+
+<p>
+    @Html.ActionLink("Thêm mới", "Create", null,new {@class = "btn btn-outline-success"} )
+</p>
+<table class="table col-md-6">
+    <tr>
+        <th class="bg-secondary col-md-4">
+            @*Html.DisplayNameFor(model => model.CategoryName)*@
+            Tên Danh Mục
+        </th>
+        <th class="col-md-2"></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.CategoryName)
+        </td>
+        <td>
+            @Html.ActionLink("Cập Nhật", "Edit", new { id = item.CategoryID }, new { @class = "btn btn-outline-success btn lg" }) |
+            @Html.ActionLink("Xóa", "Delete", new { id = item.CategoryID }, new { @class = "btn btn-outline-success btn lg" })
+        </td>
+    </tr>
+}
+
+</table>
+
+<p>
+    @Html.ActionLink("Thêm mới", "Create", null , new { @class = "btn btn-primary btn-lg" })
+</p>

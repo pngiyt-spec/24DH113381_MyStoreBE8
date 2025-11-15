@@ -1,0 +1,79 @@
+﻿/* === TỔNG QUAN TRANG === */
+.admin-stats-page {
+    padding: 25px;
+    background-color: #f4f7f6; /* Màu nền xám nhẹ cho trang */
+}
+
+/* === TIÊU ĐỀ CHUNG === */
+h2.stats-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    padding: 15px 20px;
+    background-color: #ffffff; /* Nền trắng */
+    border-radius: 8px; /* Bo góc */
+    border-bottom: 3px solid #007bff; /* Điểm nhấn màu xanh */
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0, 0.05); /* Đổ bóng nhẹ */
+}
+
+/* === BẢNG THỐNG KÊ === */
+.stats-table {
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden; /* Giúp bo góc hoạt động với table */
+    box-shadow: 0 4px 12px rgba(0,0,0, 0.05);
+}
+
+    /* Tiêu đề bảng (Header) */
+    .stats-table th {
+        background-color: #f8f9fa; /* Màu nền xám nhạt cho header */
+        color: #333;
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 15px;
+        text-align: left;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    /* Các dòng dữ liệu (Rows) */
+    .stats-table td {
+        padding: 15px;
+        border-bottom: 1px solid #f0f0f0; /* Đường kẻ mờ */
+        color: #555;
+        vertical-align: middle;
+    }
+
+    /* Tạo hiệu ứng vằn (Zebra-striping) */
+    .stats-table tr:nth-child(even) {
+        background-color: #fcfcfc;
+    }
+
+    /* Hiệu ứng khi di chuột (Hover) */
+    .stats-table tr:hover {
+        background-color: #f1f8ff; /* Màu xanh nhạt khi hover */
+    }
+
+    /* Căn lề cho số liệu */
+    .stats-table th:not(:first-child),
+    .stats-table td:not(:first-child) {
+        text-align: right; /* Căn phải cho các cột số */
+    }
+
+/* === KHU VỰC BIỂU ĐỒ === */
+.chart-container {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0, 0.05);
+    margin-top: 30px;
+}
+
+/* Căn giữa biểu đồ và responsive */
+#piechart {
+    width: 100% !important; /* Ghi đè style inline */
+    max-width: 900px;
+    height: 500px; /* Giữ nguyên chiều cao */
+    margin: 0 auto; /* Tự động căn giữa */
+}

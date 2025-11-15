@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewBag.Title - Apple Store</title>
+
+
+
+    @* Link tới file CSS (giống hệt Admin Layout) *@
+
+    @Styles.Render("~/Content/css")
+
+    @Scripts.Render("~/bundles/modernizr")
+
+
+
+</head>
+
+<body>
+
+
+
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+
+        <div class="container">
+
+            @* Link trỏ về Trang chủ Khách hàng (Home/Index) *@
+
+            @Html.ActionLink("Apple Store", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+
+
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+
+
+
+                <ul class="navbar-nav flex-grow-1">
+
+                    <li class="nav-item">@Html.ActionLink("Trang chủ", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    @Html.Action("CategoryMenu", "Home")
+
+                </ul>
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">@Html.ActionLink("Giỏ hàng", "Index", "Cart", new { area = "" }, new { @class = "nav-link" })</li>
+
+
+
+                    @* KIỂM TRA XEM KHÁCH HÀNG ĐÃ ĐĂNG NHẬP CHƯA *@
+
+                    @if (Session["CustomerSession"] != null)
+
+                    {
+
+                        var customer = Session["CustomerSession"] as _24DH113381_MyStoreBe1.Models.Customer;
+
+
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                               data-bs-toggle="dropdown" @* <-- SỬA THÀNH "data-bs-toggle" *@
+                               aria-haspopup="true" aria-expanded="false">
+
+                                Chào, @customer.CustomerName
+
+                            </a>
+
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+
+                                @Html.ActionLink("Lịch sử mua hàng", "PurchaseHistory", "Account", new { area = "" }, new { @class = "dropdown-item" })
+
+                                <div class="dropdown-divider"></div>
+
+                                @Html.ActionLink("Đăng xuất", "Logout", "Account", new { area = "" }, new { @class = "dropdown-item" })
+
+                            </div>
+
+                        </li>
+
+                    }
+
+                    else
+
+                    {
+
+                        @* NẾU CHƯA ĐĂNG NHẬP, HIỂN THỊ LINK ĐĂNG NHẬP/ĐĂNG KÝ *@
+
+                        <li class="nav-item">@Html.ActionLink("Đăng nhập", "Login", "Account", new { area = "" }, new { @class = "nav-link" })</li>
+
+                        <li class="nav-item">@Html.ActionLink("Đăng ký", "Register", "Account", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    }
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <div class="container body-content">
+
+        @RenderBody()
+
+    </div>
+
+
+
+    <hr />
+
+    <footer>
+
+        <div class="container">
+
+            <p>&copy; @DateTime.Now.Year - Apple Store</p>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+    @* Link tới file JavaScript (giống hệt Admin Layout) *@
+
+    @Scripts.Render("~/bundles/jquery")
+
+
+
+    @* SỬA LỖI: Bỏ bundle và gọi file JS trực tiếp *@
+
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+
+
+
+    @RenderSection("scripts", required: false)
+
+
+
+</body>
+
+</html>

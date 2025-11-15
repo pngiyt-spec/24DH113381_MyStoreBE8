@@ -1,0 +1,78 @@
+﻿@model _24DH113381_MyStoreBe1.Models.ViewModel.ProductSearchVM
+@using PagedList
+@using PagedList.Mvc
+
+<style>
+    .pagination-container li {
+        margin-left: 5px; /* Thêm 5px lề trái */
+        margin-right: 5px; /* Thêm 5px lề phải */
+    }
+</style>
+@* Bọc câu lệnh if ở ngoài cùng:
+    CHỈ KHI CÓ SẢN PHẨM (Model.Products.Any()) thì mới hiển thị bảng
+*@
+@if (Model.Products != null && Model.Products.Any())
+{
+    <h2 class="bg-success">DANH SÁCH SẢN PHẨM</h2>
+
+    <table class="table table-responsive">
+        <thead>
+            <tr>
+                <th class="bg-secondary col-md-2">Hình Ảnh</th>
+                <th class="bg-secondary col-md-4">Tên Sản Phẩm</th>
+                <th class="bg-secondary col-md-2">Đơn Giá</th>
+                <th class="bg-secondary col-md-2">Danh Mục</th>
+                <th class="bg-secondary col-md-4"></th> @* Cột cho các nút Sửa/Xóa *@
+            </tr>
+        </thead>
+        <tbody>
+            @* Vòng lặp foreach phải nằm BÊN TRONG tbody *@
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    @* Tôi thêm style="height: 150px;" cho ảnh giống trong slide
+                        và sửa lại code hiển thị ảnh cho đúng
+                    *@
+                    <td><img src="@Url.Content(product.ProductImage)" style="height: 150px; max-width: 150px;" /></td>
+                    <td>@Html.DisplayFor(modelItem => product.ProductName)</td>
+                    <td>@Html.DisplayFor(modelItem => product.ProductPrice)</td>
+                    <td>@Html.DisplayFor(modelItem => product.Category.CategoryName)</td>
+                    <td>
+                        @Html.ActionLink("Sửa", "Edit", new { id = product.ProductID }, new { @class = "btn btn-outline-success btn-sm" }) |
+                        @Html.ActionLink("Chi tiết", "Details", new { id = product.ProductID }, new { @class = "btn btn-outline-success btn-sm" }) |
+                        @Html.ActionLink("Xóa", "Delete", new { id = product.ProductID }, new { @class = "btn btn-outline-success btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @* PHẦN PHÂN TRANG ĐƯỢC DỜI XUỐNG ĐÂY (BÊN DƯỚI BẢNG) *@
+    <div class="pagination-container">
+        @Html.PagedListPager(Model.Products, page => Url.Action("Index",
+            new
+                 {
+                page,
+                searchTerm = Model.SearchTerm,
+                minPrice = Model.MinPrice,
+                maxPrice = Model.MaxPrice,
+                sortOrder = Model.SortOrder
+            })
+        )
+    </div>
+
+    @* NÚT THÊM MỚI (nếu bạn muốn nó ở dưới cùng) *@
+    <p>
+        @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-primary btn-lg" })
+    </p>
+}
+else
+{
+    @* Nếu không có sản phẩm nào, hiển thị thông báo này *@
+    <p>Không tìm được sản phẩm nào phù hợp.</p>
+
+    @* Bạn vẫn nên có nút "Thêm mới" ở đây *@
+    <p>
+        @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-primary btn-lg" })
+    </p>
+}

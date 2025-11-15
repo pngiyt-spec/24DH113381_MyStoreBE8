@@ -1,0 +1,47 @@
+﻿@model _24DH113381_MyStoreBe1.Models.ViewModel.ProductDetailsVM
+@using PagedList.Mvc; // Cho PagedListPager
+
+@{
+    ViewBag.Title = Model.product.ProductName;
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="@Url.Content(Model.product.ProductImage)" alt="@Model.product.ProductName" style="width: 100%;" />
+        </div>
+
+        <div class="col-md-5">
+            <h3>@Html.DisplayFor(model => model.product.ProductName)</h3>
+            <p><strong>Đã bán:</strong> @Model.product.OrderDetails.Count()</p>
+            <p><strong>Giá:</strong> <span style="color: red; font-weight: bold;">@Model.product.ProductPrice.ToString("N0") VNĐ</span></p>
+            <p><strong>Danh mục:</strong> @Html.DisplayFor(model => model.product.Category.CategoryName)</p>
+            <hr />
+            <h5>Mô tả</h5>
+            <p>@Html.DisplayFor(model => model.product.ProductDescription)</p>
+        </div>
+
+        <div class="col-md-4">
+            @using (Html.BeginForm("ProductDetails", "Home", FormMethod.Get))
+            {
+                <h4>Số lượng</h4>
+                <p>
+                    @Html.TextBoxFor(model => model.quantity, new { @class = "form-control", @type = "number", @min = 1, @style = "width: 100px;" })
+                </p>
+                <p>
+                    @Html.ActionLink("Thêm vào giỏ hàng", "AddToCart", "Cart",
+                        new { id = Model.product.ProductID, quantity = Model.quantity },
+                        new { @class = "btn btn-primary" })
+                </p>
+            }
+
+            @Html.Partial("_PVTopProduct", Model)
+        </div>
+    </div>
+
+    <hr />
+
+    @Html.Partial("_PVRelatedProduct", Model)
+
+</div>
